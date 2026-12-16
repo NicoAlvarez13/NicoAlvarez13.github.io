@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="es" data-l="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nico Alvarez | Desarrollador de software</title>
+<meta name="description" content="Portfolio de Nico Alvarez, desarrollador de software de Córdoba, Argentina: backend en C# y .NET, desarrollo web y proyectos con IA.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nico Alvarez | Desarrollador de software">
+<meta property="og:description" content="Portfolio de Nico Alvarez, desarrollador de software de Córdoba, Argentina: backend en C# y .NET, desarrollo web y proyectos con IA.">
+<meta name="theme-color" content="#1b4fc4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b4fc4'/%3E%3Cellipse cx='32' cy='46' rx='23' ry='9' fill='%23c98f45'/%3E%3Cellipse cx='32' cy='42' rx='23' ry='9' fill='%23f5d48a'/%3E%3Crect x='23' y='20' width='18' height='18' fill='%23ffffff'/%3E%3Cpolygon points='20,21 32,10 44,21' fill='%23ff5a47'/%3E%3Crect x='29' y='28' width='6' height='10' fill='%23153f9f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a personal site for recruiters, confident and plain-spoken
+   IDEA a game overworld map: each project is an island on one route, from school to client work
+   PICTURE the illustrated island route across the hero; each project repeats its island as an emblem
+   COLOUR deep sea blue field, sand islands with clay cliffs, white page below, coral for what is live
+   TYPE Chakra Petch (game UI lettering) for names and headings + IBM Plex Sans for text
+   LAYOUT laptop: name left, intro right, map full width beneath; phone: stacked, map turns into a zigzag */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1322);--ink:light-dark(#141a26,#e8edf7);--mute:light-dark(#4a5466,#a9b3c6);--sea:light-dark(#1b4fc4,#0f2a66);--sea2:light-dark(#153f9f,#0a1d4a);--sand:light-dark(#f5d48a,#e4c178);--cliff:light-dark(#c98f45,#9d6c33);--edge:light-dark(#fff3cc,#f6dea0);--coral:light-dark(#ff5a47,#ff6f5e);--line:light-dark(#dfe4ee,#263049);--chip:light-dark(#edf2fd,#17233f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'IBM Plex Sans',system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Chakra Petch','IBM Plex Sans',sans-serif;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none!important}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;font:600 16px 'Chakra Petch',sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--sea);color:#fff;padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between}
+.mark{font:700 18px 'Chakra Petch',sans-serif;text-decoration:none}
+.nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
+.nav a{text-decoration:none;font-weight:500;padding:8px 0}
+.nav a:hover{text-decoration:underline;text-underline-offset:4px}
+.lg{display:inline-flex;border:2px solid #fff;border-radius:8px;overflow:hidden}
+.lg button{min-height:40px;min-width:48px;border:0;background:none;color:#fff;font:600 15px 'Chakra Petch',sans-serif;cursor:pointer}
+.lg button[aria-pressed=true]{background:#fff;color:var(--sea)}
+.intro{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end;margin-top:clamp(28px,5vw,56px)}
+.intro h1{font-size:clamp(48px,8vw,88px);font-weight:700}
+.role{font:600 clamp(20px,2.4vw,26px)/1.2 'Chakra Petch',sans-serif;color:var(--sand);margin:14px 0 0}
+.intro p{margin:0 0 16px;max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px;color:#dbe5fb;margin-bottom:20px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.cta .main{background:var(--coral);border-color:var(--coral);color:#fff}
+.map{position:relative;height:340px;margin-top:clamp(20px,3vw,36px)}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cap{font-size:14px;color:#dbe5fb;margin:0;padding:6px 0 18px}
+@media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero">
+  <div class="in">
+    <div class="top">
+      <a class="mark" href="#">Nico Alvarez</a>
+      <nav class="nav" aria-label="Secciones">
+        <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
+        <a href="#sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
+        <a href="#habilidades"><span lang="es">Habilidades</span><span lang="en">Skills</span></a>
+        <a href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+        <div class="lg" role="group" aria-label="Idioma / Language">
+          <button type="button" data-v="es" aria-pressed="true">ES</button>
+          <button type="button" data-v="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+    <div class="intro">
+      <div>
+        <h1>Nico Alvarez</h1>
+        <p class="role"><span lang="es">Desarrollador de software: web, backend y videojuegos</span><span lang="en">Software developer: web, backend and games</span></p>
+      </div>
+      <div>
+        <p lang="es">Me formé en desarrollo de videojuegos y hoy hago sitios y herramientas web que usan organizaciones reales de Córdoba. Mi lenguaje principal es C#, con el que hago backend en .NET; en web también trabajo con JavaScript, React y Node.js.</p>
+        <p lang="en">I trained as a game developer, and today I build websites and web tools used by real organizations in Córdoba, Argentina. My main language is C#, which I use for backend work in .NET; on the web I also work with JavaScript, React and Node.js.</p>
+        <div class="facts">
+          <span>Córdoba, Argentina</span>
+          <span lang="es">Técnico Superior en Videojuegos, IES21 (2026)</span><span lang="en">Game Development degree, IES21 (2026)</span>
+        </div>
+        <div class="cta">
+          <a class="btn main" href="#proyectos"><span lang="es">Ver proyectos</span><span lang="en">See projects</span></a>
+          <a class="btn" href="#contacto"><span lang="es">Contacto</span><span lang="en">Contact</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="map" id="mapbox"><svg id="map" role="img" aria-label="Mapa de proyectos"></svg></div>
+    <p class="cap"><span lang="es">Cada isla es un proyecto: tocala para ir a su detalle.</span><span lang="en">Each island is a project: tap one to jump to it.</span></p>
+  </div>
+</header>
+
+<style>
+.sec h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:8px}
+.lead{color:var(--mute);margin:0 0 28px;max-width:62ch}
+.proj{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:20px 40px;padding-block:32px;border-top:1px solid var(--line)}
+.emb{background:var(--sea);border-radius:12px;overflow:hidden;aspect-ratio:11/8;align-self:start}
+.emb svg{display:block;width:100%;height:100%}
+.ph{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px}
+.ph h3{font-size:clamp(24px,2.6vw,30px)}
+.st{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;padding:3px 12px;border-radius:99px;white-space:nowrap;background:var(--chip)}
+.st::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--sea)}
+.st.live::before{background:var(--coral)}
+.st.dev{background:none;border:1.5px dashed var(--mute)}
+.st.dev::before{background:none;border:2px solid var(--mute)}
+.ctx{color:var(--mute);margin:6px 0 12px;font-size:16px}
+.proj ul.do{margin:0 0 16px;padding-left:20px;max-width:70ch}
+.proj ul.do li{margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0 0 14px;padding:0}
+.chips li{font-size:14px;font-weight:500;padding:4px 10px;border-radius:6px;background:var(--chip);white-space:nowrap}
+.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0;font-weight:600}
+.links a{text-underline-offset:4px;overflow-wrap:anywhere}
+.note{font-size:15px;color:var(--mute);margin:0}
+@media(max-width:700px){.proj{grid-template-columns:minmax(0,1fr)}.emb{max-width:360px}}
+.sim{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px 36px;background:var(--chip);border-radius:12px;padding:clamp(16px,2.5vw,28px)}
+.sim h4{font:700 22px/1.1 'Chakra Petch',sans-serif;margin:0 0 14px}
+.simf label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+.simf select,.simf input[type=number]{width:100%;min-height:44px;font:16px 'IBM Plex Sans',sans-serif;padding:8px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.simf input[type=range]{width:100%;min-height:32px;accent-color:var(--coral);margin:6px 0 0}
+.simf .hint{font-size:14px;color:var(--mute);margin:4px 0 0}
+.simf .note{margin-top:16px;font-size:14px}
+.tout{float:right;font-weight:600;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(34px,4.5vw,48px)/1 'Chakra Petch',sans-serif;margin:0 0 4px;font-variant-numeric:tabular-nums}
+.big small{font:500 16px 'IBM Plex Sans',sans-serif;color:var(--mute)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px 20px;margin:14px 0}
+.figs b{display:block;font-size:18px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.figs span{font-size:14px;color:var(--mute)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;background:var(--line)}
+.bar i{display:block;height:100%}
+.bar .bc{background:var(--sea)}.bar .bi{background:var(--coral)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute);margin:8px 0 16px}
+.leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.err{color:var(--coral);font-weight:600;margin:0 0 12px}
+.simr.off .big,.simr.off .figs,.simr.off .tbl{opacity:.35}
+.tbl{max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.tbl table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:7px 10px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+.tbl th{position:sticky;top:0;background:var(--bg);font-weight:600}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+@media(max-width:760px){.sim{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="proyectos">
+  <div class="in">
+    <h2><span lang="es">Proyectos</span><span lang="en">Projects</span></h2>
+    <p class="lead" lang="es">Dos trabajos para clientes, terminados y publicados, dos proyectos propios en .NET (una API de préstamos y un asistente con IA) y un proyecto en equipo para un museo.</p>
+    <p class="lead" lang="en">Two client projects, finished and live, two projects of my own in .NET (a lending API and an AI assistant), and a team project for a museum.</p>
+
+    <article class="proj" id="p-gesta">
+      <div class="emb" data-k="web"></div>
+      <div>
+        <div class="ph"><h3><span lang="es">Sitio web de GESTA</span><span lang="en">GESTA website</span></h3><span class="st live"><span lang="es">Terminado</span><span lang="en">Completed</span></span></div>
+        <p class="ctx" lang="es">Cliente: GESTA, red de siete entidades de la economía social con sede en Villa María, Córdoba.</p>
+        <p class="ctx" lang="en">Client: GESTA, a network of seven social-economy organizations based in Villa María, Córdoba.</p>
+        <ul class="do" lang="es">
+          <li>Rediseño completo del sitio: presenté propuestas visuales, el cliente eligió una y la ajustamos juntos.</li>
+          <li>Biblioteca virtual para la revista mensual <i>Nosotros Mismos</i>.</li>
+          <li>Publicación en el servidor propio del cliente.</li>
+        </ul>
+        <ul class="do" lang="en">
+          <li>Full redesign: I presented visual proposals, the client picked one and we refined it together.</li>
+          <li>Online library for the monthly magazine <i>Nosotros Mismos</i>.</li>
+          <li>Deployed to the client's own server.</li>
+        </ul>
+        <ul class="chips"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Nginx</li></ul>
+        <p class="links"><a href="https://www.gesta.org.ar/">gesta.org.ar</a><a href="https://www.gesta.org.ar/revista">gesta.org.ar/revista</a></p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-bot">
+      <div class="emb" data-k="bot"></div>
+      <div>
+        <div class="ph"><h3><span lang="es">Asistente de préstamos para empleados</span><span lang="en">Employee loans assistant</span></h3><span class="st live"><span lang="es">Terminado</span><span lang="en">Completed</span></span></div>
+        <p class="ctx" lang="es">Cliente: GESTA y AMMA (Asociación Mutual), para el personal del grupo.</p>
+        <p class="ctx" lang="en">Client: GESTA and AMMA (a mutual association), for the group's staff.</p>
+        <ul class="do" lang="es">
+          <li>Asistente web que responde las consultas del personal sobre una línea de préstamos exclusiva para empleados.</li>
+          <li>Verifica que quien consulta sea empleado validando su DNI contra el padrón del cliente.</li>
+          <li>Respuestas revisadas y aprobadas por el área responsable; cuando hace falta, deriva al WhatsApp del departamento que atiende los préstamos.</li>
+          <li>Flyer con código QR para difundirlo entre el personal.</li>
+        </ul>
+        <ul class="do" lang="en">
+          <li>Web assistant that answers staff questions about a loan line available only to employees.</li>
+          <li>Checks that the person asking is an employee by validating their national ID against the client's staff list.</li>
+          <li>Answers reviewed and approved by the department in charge; when needed, it hands off to that department's WhatsApp.</li>
+          <li>Flyer with a QR code to promote it among staff.</li>
+        </ul>
+        <ul class="chips"><li>JavaScript</li><li>Cloudflare Workers</li></ul>
+        <p class="note"><span lang="es">Herramienta de uso interno, sin enlace público.</span><span lang="en">Internal tool, no public link.</span></p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-loanflow">
+      <div class="emb" data-k="coins"></div>
+      <div>
+        <div class="ph"><h3>LoanFlow API</h3><span class="st"><span lang="es">Código abierto</span><span lang="en">Open source</span></span></div>
+        <p class="ctx" lang="es">Proyecto propio. Un prototipo de sistema de préstamos listo para adaptar a mutuales, cooperativas o financieras.</p>
+        <p class="ctx" lang="en">Personal project. A lending system prototype ready to be adapted by mutual associations, cooperatives or lenders.</p>
+        <ul class="do" lang="es">
+          <li>API REST en .NET 10 que cubre todo el ciclo de un préstamo: simulador público, cuentas con roles de cliente y administrador, pedido, aprobación o rechazo y registro de pagos.</li>
+          <li>Cuotas con sistema francés y redondeo exacto a centavos, y control de que las cuotas no superen el 30% del ingreso del cliente (configurable).</li>
+          <li>Arquitectura en capas, control de concurrencia y errores con formato estándar.</li>
+          <li>88 tests automáticos, unitarios y de integración contra PostgreSQL real, con integración continua en GitHub Actions.</li>
+          <li>Documentación interactiva con Swagger; todo se levanta con un solo comando de Docker.</li>
+        </ul>
+        <ul class="do" lang="en">
+          <li>REST API in .NET 10 covering the whole life of a loan: public simulator, customer and admin roles, requests, approval or rejection, and payments.</li>
+          <li>French amortization with exact cent rounding, and a check that installments stay under 30% of the customer's income (configurable).</li>
+          <li>Layered architecture, optimistic concurrency and standard problem-details errors.</li>
+          <li>88 automated tests, unit and integration against a real PostgreSQL, with continuous integration on GitHub Actions.</li>
+          <li>Interactive Swagger documentation; the whole system starts with one Docker command.</li>
+        </ul>
+        <ul class="chips"><li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>EF Core</li><li>PostgreSQL</li><li>JWT</li><li>xUnit</li><li>Docker</li><li>GitHub Actions</li></ul>
+        <p class="links"><a href="https://github.com/NicoAlvarez13/loanflow-api">github.com/NicoAlvarez13/loanflow-api</a></p>
+      </div>
+      <div class="sim">
+        <form class="simf" id="simForm" novalidate>
+          <h4><span lang="es">Probá el simulador</span><span lang="en">Try the simulator</span></h4>
+          <label for="simProduct"><span lang="es">Línea de préstamo</span><span lang="en">Loan product</span></label>
+          <select id="simProduct"></select>
+          <label for="simAmount"><span lang="es">Monto</span><span lang="en">Amount</span></label>
+          <input id="simAmount" type="number" inputmode="decimal" step="1000" value="500000">
+          <input id="simAmountRange" type="range" step="1000" aria-label="Monto">
+          <p class="hint" id="simLimits"></p>
+          <label for="simTerm"><span lang="es">Cuotas</span><span lang="en">Installments</span> <output class="tout" id="simTermOut" for="simTerm"></output></label>
+          <input id="simTerm" type="range" step="1" value="12">
+          <p class="note"><span lang="es">Mismo cálculo que la API: sistema francés y redondeo a centavos. Líneas y tasas de ejemplo.</span><span lang="en">Same calculation as the API: French amortization with cent rounding. Sample products and rates.</span></p>
+        </form>
+        <div class="simr" id="simResult" aria-live="polite">
+          <p class="err" id="simError" hidden></p>
+          <p class="big"><span id="simPayment"></span> <small><span lang="es">por mes</span><span lang="en">per month</span></small></p>
+          <div class="figs">
+            <div><b id="simRate"></b><span lang="es">Tasa nominal anual</span><span lang="en">Nominal annual rate</span></div>
+            <div><b id="simInterest"></b><span lang="es">Intereses totales</span><span lang="en">Total interest</span></div>
+            <div><b id="simTotal"></b><span lang="es">Total a pagar</span><span lang="en">Total to pay</span></div>
+          </div>
+          <div class="bar" aria-hidden="true"><i class="bc" id="simBarCap"></i><i class="bi" id="simBarInt"></i></div>
+          <p class="leg"><span><i class="bc" style="background:var(--sea)"></i><span lang="es">Capital</span><span lang="en">Principal</span></span><span><i style="background:var(--coral)"></i><span lang="es">Intereses</span><span lang="en">Interest</span></span></p>
+          <div class="tbl">
+            <table>
+              <thead><tr><th>N°</th><th><span lang="es">Vence</span><span lang="en">Due</span></th><th><span lang="es">Capital</span><span lang="en">Principal</span></th><th><span lang="es">Interés</span><span lang="en">Interest</span></th><th><span lang="es">Cuota</span><span lang="en">Payment</span></th><th><span lang="es">Saldo</span><span lang="en">Balance</span></th></tr></thead>
+              <tbody id="simRows"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="proj" id="p-askmydocs">
+      <div class="emb" data-k="docs"></div>
+      <div>
+        <div class="ph"><h3>AskMyDocs</h3><span class="st"><span lang="es">Código abierto</span><span lang="en">Open source</span></span></div>
+        <p class="ctx" lang="es">Proyecto propio. Un asistente con IA que responde preguntas sobre documentos propios, como reglamentos, manuales o normativa, y muestra de dónde sale cada dato.</p>
+        <p class="ctx" lang="en">Personal project. An AI assistant that answers questions about your own documents, such as policies, manuals or regulations, and shows where each fact comes from.</p>
+        <ul class="do" lang="es">
+          <li>Subís un PDF, TXT o Markdown; el texto se divide en fragmentos por página y se guarda como vectores en PostgreSQL con pgvector.</li>
+          <li>Cada respuesta cita el fragmento y la página de origen. Si los documentos no tienen la información, lo dice sin consultar al modelo, así no inventa.</li>
+          <li>El modelo de IA corre en la misma computadora con Ollama: los documentos no salen de ahí y no hay costo por consulta.</li>
+          <li>Pantalla web propia, API documentada con Swagger y 56 tests automáticos, unitarios y de integración contra PostgreSQL real, con integración continua en GitHub Actions.</li>
+        </ul>
+        <ul class="do" lang="en">
+          <li>Upload a PDF, TXT or Markdown file; the text is split into fragments per page and stored as vectors in PostgreSQL with pgvector.</li>
+          <li>Every answer cites the source fragment and page. If the documents don't contain the information, it says so without calling the model, so it doesn't make things up.</li>
+          <li>The AI model runs on the same computer with Ollama: documents never leave it and there is no cost per question.</li>
+          <li>Its own web page, an API documented with Swagger, and 56 automated tests, unit and integration against a real PostgreSQL, with continuous integration on GitHub Actions.</li>
+        </ul>
+        <ul class="chips"><li>C#</li><li>.NET 10</li><li>ASP.NET Core</li><li>PostgreSQL</li><li>pgvector</li><li>Ollama</li><li>xUnit</li><li>Docker</li><li>GitHub Actions</li></ul>
+        <p class="links"><a href="https://github.com/NicoAlvarez13/askmydocs">github.com/NicoAlvarez13/askmydocs</a></p>
+      </div>
+    </article>
+
+    <article class="proj" id="p-pct">
+      <div class="emb" data-k="museum"></div>
+      <div>
+        <div class="ph"><h3>PCT Trivia Game</h3><span class="st"><span lang="es">Proyecto en equipo</span><span lang="en">Team project</span></span></div>
+        <p class="ctx" lang="es">Encargo del Museo Plaza Cielo Tierra (Córdoba). Equipo de tres desarrolladores.</p>
+        <p class="ctx" lang="en">Commissioned by the Plaza Cielo Tierra museum (Córdoba). Team of three developers.</p>
+        <ul class="do" lang="es">
+          <li>Juego de preguntas multijugador en tiempo real para los visitantes del museo.</li>
+          <li>Desarrollé componentes de interfaz: banner de logos, cuenta regresiva y pantalla de agradecimiento en varios idiomas; corregí la integración del código QR.</li>
+          <li>Exploré la dirección de arte de las pantallas de inicio y sala de espera, con un modo claro para celulares y uno oscuro para el tótem del museo.</li>
+        </ul>
+        <ul class="do" lang="en">
+          <li>Real-time multiplayer trivia game for museum visitors.</li>
+          <li>Built UI components: logo banner, countdown and a multilingual thank-you screen; fixed the QR code integration.</li>
+          <li>Explored art direction for the home and waiting-room screens, with a light mode for phones and a dark mode for the museum kiosk.</li>
+        </ul>
+        <ul class="chips"><li>React</li><li>Vite</li><li>Node.js</li><li>Socket.io</li><li>SQLite</li></ul>
+      </div>
+    </article>
+
+
+  </div>
+</section>
+
+<style>
+.about{background:var(--chip)}
+.ab{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px 56px}
+.ab p{margin:0 0 14px;max-width:64ch}
+.dl{margin:0}
+.dl div{padding:14px 0;border-top:1px solid var(--line)}
+.dl dt{font:600 16px 'Chakra Petch',sans-serif;color:var(--mute)}
+.dl dd{margin:2px 0 0}
+@media(max-width:760px){.ab{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec about" id="sobre-mi">
+  <div class="in ab">
+    <div>
+      <h2><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
+      <p lang="es">Soy Nico, desarrollador de Córdoba, Argentina. Estudié desarrollo de simulaciones y videojuegos, y de ahí me quedó la forma de trabajar: prototipar rápido, probar con usuarios reales y cuidar cómo se ve y se siente lo que hago.</p>
+      <p lang="en">I'm Nico, a developer from Córdoba, Argentina. I studied simulation and game development, and that shaped how I work: prototype fast, test with real users, and care about how things look and feel.</p>
+      <p lang="es">Hoy combino dos frentes. Por un lado, desarrollo web para clientes, con proyectos terminados y publicados. Por otro, videojuegos, que es mi formación. Me estoy especializando en backend con .NET y la nube de Microsoft Azure, y busco sumarme a un equipo de desarrollo, también en remoto.</p>
+      <p lang="en">Today I work on two fronts: web development for clients, with finished projects that are live, and games, which is my background. I'm specializing in backend development with .NET and Microsoft Azure, and I'm looking to join a development team, remote included.</p>
+    </div>
+    <dl class="dl">
+      <div><dt><span lang="es">Formación</span><span lang="en">Education</span></dt><dd lang="es">Técnico Superior en Desarrollo de Simulaciones Virtuales y Videojuegos, IES21, Córdoba (2026)</dd><dd lang="en">Higher Technical Degree in Virtual Simulation and Game Development, IES21, Córdoba (2026)</dd></div>
+      <div><dt><span lang="es">Certificaciones</span><span lang="en">Certifications</span></dt><dd lang="es">Microsoft Azure Fundamentals (AZ-900): rindo el examen en diciembre de 2026; después, AI-200 (Azure AI)</dd><dd lang="en">Microsoft Azure Fundamentals (AZ-900): exam in December 2026; next, AI-200 (Azure AI)</dd></div>
+      <div><dt><span lang="es">Idiomas</span><span lang="en">Languages</span></dt><dd lang="es">Español nativo; inglés intermedio, con buena lectura y escritura</dd><dd lang="en">Native Spanish; intermediate English, strong reading and writing</dd></div>
+    </dl>
+  </div>
+</section>
+
+<style>
+.sk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 32px;margin-top:20px}
+.sk h3{font-size:20px;margin-bottom:12px;padding-bottom:10px;border-bottom:2px solid var(--sea)}
+.sk ul{list-style:none;margin:0;padding:0}
+.sk li{padding:4px 0}
+.sk small{color:var(--mute);font-size:14px}
+@media(max-width:900px){.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band sec" id="habilidades">
+  <div class="in">
+    <h2><span lang="es">Habilidades</span><span lang="en">Skills</span></h2>
+    <div class="sk">
+      <div><h3><span lang="es">Lenguajes</span><span lang="en">Languages</span></h3><ul><li>C# <small><span lang="es">principal</span><span lang="en">main</span></small></li><li>JavaScript</li><li>Python</li><li>Java</li><li>C++</li><li>HTML <span lang="es">y</span><span lang="en">and</span> CSS</li></ul></div>
+      <div><h3>Web <span lang="es">y backend</span><span lang="en">and backend</span></h3><ul><li>React <span lang="es">y</span><span lang="en">and</span> Vite</li><li>Node.js <span lang="es">y</span><span lang="en">and</span> Socket.io</li><li>.NET, ASP.NET Core <span lang="es">y</span><span lang="en">and</span> EF Core</li><li>PostgreSQL <span lang="es">y</span><span lang="en">and</span> SQLite</li><li>Ollama <span lang="es">y</span><span lang="en">and</span> pgvector <small><span lang="es">IA</span><span lang="en">AI</span></small></li><li>xUnit <small><span lang="es">tests</span><span lang="en">testing</span></small></li></ul></div>
+      <div><h3><span lang="es">Videojuegos</span><span lang="en">Games</span></h3><ul><li>Unity</li><li>Unreal Engine</li><li>libGDX</li><li>Construct</li></ul></div>
+      <div><h3><span lang="es">Nube y herramientas</span><span lang="en">Cloud and tools</span></h3><ul><li>Docker</li><li>GitHub Actions</li><li>Cloudflare Workers</li><li>Microsoft Azure <small><span lang="es">en formación</span><span lang="en">learning</span></small></li><li>Git <span lang="es">y</span><span lang="en">and</span> GitHub</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact{background:var(--sea);color:#fff}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:start}
+.ct p{margin:12px 0 0;max-width:52ch;color:#dbe5fb}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:14px 0;border-top:1px solid rgba(255,255,255,.25)}
+.cl .k{font:600 16px 'Chakra Petch',sans-serif;color:var(--sand);width:90px}
+.cl a{font-weight:500;overflow-wrap:anywhere;text-underline-offset:4px}
+.cp{min-height:36px;padding:0 12px;font-size:14px}
+#cmsg{font-size:14px;color:var(--sand)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:40px;padding-top:18px;border-top:1px solid rgba(255,255,255,.25);font-size:14px;color:#dbe5fb}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="band contact" id="contacto">
+  <div class="in">
+    <div class="ct">
+      <div>
+        <h2 style="font-size:clamp(32px,4.4vw,48px)"><span lang="es">Contacto</span><span lang="en">Contact</span></h2>
+        <p lang="es">Estoy buscando mi próximo puesto en desarrollo backend, web o de videojuegos. Escribime por mail o LinkedIn y te respondo.</p>
+        <p lang="en">I'm looking for my next role in backend, web or game development. Reach me by email or LinkedIn and I'll get back to you.</p>
+      </div>
+      <ul class="cl">
+        <li><span class="k">Email</span><a href="mailto:nicoalvarez1475369@gmail.com">nicoalvarez1475369@gmail.com</a><button class="btn cp" type="button" id="copy"><span lang="es">Copiar</span><span lang="en">Copy</span></button><span id="cmsg" aria-live="polite"></span></li>
+        <li><span class="k">LinkedIn</span><a href="https://www.linkedin.com/in/nicol%C3%A1s-alvarez-740001324">linkedin.com/in/nicolás-alvarez-740001324</a></li>
+        <li><span class="k">GitHub</span><a href="https://github.com/NicoAlvarez13">github.com/NicoAlvarez13</a></li>
+      </ul>
+    </div>
+    <div class="foot"><span>© 2026 Nicolás Alvarez</span><span>Córdoba, Argentina</span></div>
+  </div>
+</footer>
+
+<style>
+.wv{fill:none;stroke:#fff;opacity:.2;stroke-width:2;stroke-linecap:round}
+#map .rt{fill:none;stroke:#fff;stroke-width:3;stroke-dasharray:2 10;stroke-linecap:round;opacity:.8}
+.w{fill:#fff}.wd{fill:#dbe3f4}.c{fill:var(--coral)}.cd{fill:#d9412f}.s2{fill:var(--sea2)}.sd{fill:var(--sand)}.ln{fill:#c6d3f1}
+.sh{fill:var(--sea2);opacity:.75}.cl2{fill:var(--cliff)}.hl{fill:var(--edge);opacity:.5}.dev{stroke:var(--edge);stroke-width:2;stroke-dasharray:5 5}
+.cb{stroke:#fff;stroke-width:1.5}.fr{fill:none;stroke:#fff;stroke-width:1.5;stroke-dasharray:3 3}
+.ml{fill:#fff;font:600 15px 'Chakra Petch',sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
+.ms{fill:var(--sand);font:500 13px 'IBM Plex Sans',sans-serif;paint-order:stroke;stroke:var(--sea);stroke-width:5px;stroke-linejoin:round}
+.isl{cursor:pointer}.isl:hover .itop{fill:var(--edge)}.isl:focus-visible{outline:3px solid var(--sand)}
+</style>
+<script>
+{
+const R=(x,y,w,h,c,r=0)=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`;
+const P=(pts,c)=>`<polygon class="${c}" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+const C=(x,y,r,c)=>`<circle class="${c}" cx="${x}" cy="${y}" r="${r}"/>`;
+const star=(x,y,r,c)=>{const p=[];for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,q=i%2?r*0.45:r;p.push([(x+q*Math.cos(a)).toFixed(1),(y+q*Math.sin(a)).toFixed(1)])}return P(p,c)};
+const L={
+  school:R(-22,-30,44,30,'w')+R(0,-30,22,30,'wd')+P([[-28,-29],[0,-50],[28,-29]],'c')+P([[0,-50],[28,-29],[0,-29]],'cd')+R(-5,-16,10,16,'s2')+R(-1,-64,2,15,'w')+P([[1,-64],[13,-60],[1,-56]],'sd'),
+  arcade:R(-14,-58,28,58,'c')+R(4,-58,10,58,'cd')+R(-10,-52,20,16,'s2')+star(0,-44,5,'sd')+R(-14,-30,28,6,'w')+C(-6,-22,2.5,'sd')+C(4,-22,2.5,'w'),
+  museum:R(-30,-4,60,4,'wd')+R(-26,-24,52,20,'w')+R(0,-24,26,20,'wd')+R(-19,-20,4,16,'s2')+R(-7,-20,4,16,'s2')+R(5,-20,4,16,'s2')+R(17,-20,4,16,'s2')+'<path class="c" d="M-24 -24A24 21 0 0 1 24 -24Z"/><path class="cd" d="M0 -45A24 21 0 0 1 24 -24H0Z"/>'+star(0,-56,7,'w'),
+  web:R(-3,-6,6,6,'w')+R(-30,-46,60,40,'w')+R(-30,-46,60,9,'s2')+C(-25,-41.5,1.8,'c')+C(-19,-41.5,1.8,'sd')+C(-13,-41.5,1.8,'w')+R(-24,-31,26,4,'ln')+R(-24,-23,26,3,'ln')+R(-24,-17,20,3,'ln')+R(8,-31,16,18,'c'),
+  bot:R(-2,-20,4,20,'w')+R(-28,-56,56,34,'w',12)+P([[-10,-23],[0,-23],[-14,-13]],'w')+C(-12,-39,4,'s2')+C(0,-39,4,'s2')+C(12,-39,4,'c'),
+  coins:[-6,-13,-20,-27].map(y=>`<ellipse class="cd" cx="-12" cy="${y+6}" rx="14" ry="4.5"/>`+R(-26,y,28,6,'cd')+`<ellipse class="sd" cx="-12" cy="${y}" rx="14" ry="4.5"/>`).join('')+R(6,-52,28,48,'w')+R(20,-52,14,48,'wd')+R(10,-45,16,3,'ln')+R(10,-38,16,3,'ln')+R(10,-31,16,3,'ln')+R(10,-24,16,3,'ln')+R(10,-15,20,5,'c'),
+  docs:R(-26,-54,34,48,'w')+R(0,-54,8,48,'wd')+R(-20,-46,20,3,'ln')+R(-20,-39,20,3,'ln')+R(-20,-32,14,3,'ln')+R(-20,-25,18,3,'ln')+R(2,-42,30,22,'c',8)+P([[8,-21],[16,-21],[6,-12]],'c')+C(10,-31,2.2,'w')+C(17,-31,2.2,'w')+C(24,-31,2.2,'w'),
+  crane:R(-30,-66,6,66,'c')+R(-34,-66,70,5,'c')+'<line class="cb" x1="26" y1="-61" x2="26" y2="-40"/>'+R(19,-40,14,10,'w')+R(-14,-20,30,20,'w')+R(1,-20,15,20,'wd')+'<rect class="fr" x="-14" y="-38" width="30" height="18"/>'
+};
+const island=(x,y,rx,kind)=>{const ry=rx*0.42,k=rx/44;return `<ellipse class="sh" cx="${x}" cy="${y+ry*1.05}" rx="${rx*1.08}" ry="${ry*0.75}"/><ellipse class="cl2" cx="${x}" cy="${y+ry*0.5}" rx="${rx}" ry="${ry}"/><ellipse class="sd itop${kind==='crane'?' dev':''}" cx="${x}" cy="${y}" rx="${rx}" ry="${ry}"/><ellipse class="hl" cx="${x-rx*0.18}" cy="${y-ry*0.22}" rx="${rx*0.62}" ry="${ry*0.5}"/><g transform="translate(${x} ${y+ry*0.2}) scale(${k})">${L[kind]}</g>`};
+const seeded=s=>()=>(s=s*16807%2147483647)/2147483647;
+const waves=(W,H,n,seed)=>{const r=seeded(seed);let o='';for(let i=0;i<n;i++){const x=(r()*W).toFixed(0),y=(r()*H).toFixed(0);o+=`<path class="wv" d="M${x} ${y}q6 -5 12 0t12 0"/>`}return o};
+const st=[
+  {k:'school',h:'#sobre-mi',es:['IES21','formación'],en:['IES21','education']},
+  {k:'museum',h:'#p-pct',es:['Trivia del museo','en equipo'],en:['Museum trivia','team project']},
+  {k:'web',h:'#p-gesta',es:['Web de GESTA','terminado'],en:['GESTA website','completed']},
+  {k:'bot',h:'#p-bot',es:['Bot de préstamos','terminado'],en:['Loans assistant','completed']},
+  {k:'coins',h:'#p-loanflow',es:['API de préstamos','código abierto'],en:['Lending API','open source']},
+  {k:'docs',h:'#p-askmydocs',es:['Asistente con IA','código abierto'],en:['AI assistant','open source']}
+];
+let lang='es';
+const svg=document.getElementById('map'),box=document.getElementById('mapbox');
+const draw=()=>{
+  const W=box.clientWidth;if(!W)return;
+  const vert=W<760,n=st.length;
+  const H=vert?40+n*124:340;
+  if(box.style.height!==H+'px')box.style.height=H+'px';
+  let pts;
+  if(vert){const rx=Math.min(58,W*0.16);pts=st.map((d,i)=>({x:W*(i%2?0.7:0.3),y:96+i*124,rx}))}
+  else{const m=W/12,step=(W-2*m)/(n-1),rx=Math.min(64,step*0.36);pts=st.map((d,i)=>({x:m+i*step,y:H*0.46+(i%2?H*0.09:-H*0.09),rx}))}
+  let path=`M${pts[0].x} ${pts[0].y}`;
+  for(let i=1;i<n;i++){const a=pts[i-1],b=pts[i];path+=vert?`C${a.x} ${a.y+62} ${b.x} ${b.y-62} ${b.x} ${b.y}`:`C${(a.x+b.x)/2} ${a.y} ${(a.x+b.x)/2} ${b.y} ${b.x} ${b.y}`}
+  let o=waves(W,H,vert?22:34,11)+`<path class="rt" d="${path}"/>`;
+  st.forEach((d,i)=>{const p=pts[i],ry=p.rx*0.42,ly=p.y+ry*1.55+22,t=d[lang];
+    o+=`<a class="isl" href="${d.h}" aria-label="${t[0]}, ${t[1]}">${island(p.x,p.y,p.rx,d.k)}<text class="ml" x="${p.x}" y="${ly}" text-anchor="middle">${t[0]}</text><text class="ms" x="${p.x}" y="${ly+18}" text-anchor="middle">${t[1]}</text></a>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('aria-label',lang==='es'?'Mapa de proyectos':'Project map');
+  svg.innerHTML=o;
+};
+for(const e of document.querySelectorAll('.emb')){const k=e.dataset.k;e.innerHTML=`<svg viewBox="0 0 220 160" aria-hidden="true"><rect width="220" height="160" class="s2" opacity=".35"/>${waves(220,160,9,k.length*97+5)}${island(110,112,66,k)}</svg>`}
+
+const products=[
+  {es:'Préstamo personal',en:'Personal loan',rate:79,min:50000,max:3000000,tmin:3,tmax:36},
+  {es:'Préstamo para empleados',en:'Employee loan',rate:45,min:20000,max:1500000,tmin:3,tmax:24},
+  {es:'Préstamo rápido',en:'Quick loan',rate:120,min:10000,max:300000,tmin:1,tmax:12}
+];
+const $=id=>document.getElementById(id);
+const sp=$('simProduct'),sa=$('simAmount'),sar=$('simAmountRange'),stm=$('simTerm');
+const addMonths=(d,n)=>{const y=d.getFullYear(),m=d.getMonth()+n,last=new Date(y,m+1,0).getDate();return new Date(y,m,Math.min(d.getDate(),last))};
+// French amortization in integer cents, mirroring AmortizationCalculator in the API.
+const amortize=(amount,rate,n)=>{
+  const P=Math.round(amount*100),i=rate/100/12;
+  let pay;
+  if(i===0)pay=Math.round(P/n);
+  else{const v=1/(1+i);let f=1;for(let k=0;k<n;k++)f*=v;pay=Math.round(P*i/(1-f))}
+  const today=new Date();let bal=P,totInt=0,tot=0;const rows=[];
+  const rm=Math.round(rate*1000); // rate in thousandths of a percent, so interest is exact integer math
+  for(let k=1;k<=n;k++){const int=Math.round(bal*rm/1200000),pr=k===n?bal:Math.min(pay-int,bal);bal-=pr;totInt+=int;tot+=pr+int;rows.push({k,due:addMonths(today,k),pr,int,amt:pr+int,bal})}
+  return {P,pay,rows,totInt,tot};
+};
+const money=c=>new Intl.NumberFormat(lang==='es'?'es-AR':'en-US',{style:'currency',currency:'ARS',minimumFractionDigits:2}).format(c/100);
+const day=d=>d.toLocaleDateString(lang==='es'?'es-AR':'en-US',{day:'2-digit',month:'2-digit',year:'numeric'});
+const fillProducts=()=>{const sel=sp.value||'0';sp.innerHTML=products.map((p,i)=>`<option value="${i}">${p[lang]} (${p.rate}% TNA)</option>`).join('');sp.value=sel};
+const applyLimits=()=>{const p=products[+sp.value];
+  sar.min=p.min;sar.max=p.max;sa.min=p.min;sa.max=p.max;stm.min=p.tmin;stm.max=p.tmax;
+  if(+stm.value<p.tmin)stm.value=p.tmin;if(+stm.value>p.tmax)stm.value=p.tmax;
+  const a=+sa.value;if(!(a>=p.min&&a<=p.max)){sa.value=Math.min(Math.max(a||p.min,p.min),p.max)}
+  sar.value=sa.value};
+const renderSim=()=>{
+  const p=products[+sp.value],a=+sa.value,n=+stm.value,res=$('simResult'),err=$('simError');
+  $('simTermOut').textContent=lang==='es'?`${n} ${n===1?'cuota':'cuotas'}`:`${n} ${n===1?'installment':'installments'}`;
+  $('simLimits').textContent=(lang==='es'?'Entre ':'From ')+money(p.min*100)+(lang==='es'?' y ':' to ')+money(p.max*100);
+  const valid=Number.isFinite(a)&&a>=p.min&&a<=p.max&&Math.round(a*100)===a*100;
+  err.hidden=valid;res.classList.toggle('off',!valid);
+  if(!valid){err.textContent=lang==='es'?`El monto debe estar entre ${money(p.min*100)} y ${money(p.max*100)}.`:`The amount must be between ${money(p.min*100)} and ${money(p.max*100)}.`;return}
+  const r=amortize(a,p.rate,n);
+  $('simPayment').textContent=money(r.pay);
+  $('simRate').textContent=`${p.rate}%`;
+  $('simInterest').textContent=money(r.totInt);
+  $('simTotal').textContent=money(r.tot);
+  $('simBarCap').style.width=(r.P/r.tot*100)+'%';
+  $('simBarInt').style.width=(r.totInt/r.tot*100)+'%';
+  $('simRows').innerHTML=r.rows.map(x=>`<tr><td>${x.k}</td><td>${day(x.due)}</td><td>${money(x.pr)}</td><td>${money(x.int)}</td><td>${money(x.amt)}</td><td>${money(x.bal)}</td></tr>`).join('');
+};
+sp.addEventListener('change',()=>{applyLimits();renderSim()});
+sa.addEventListener('input',()=>{if(+sa.value>=+sar.min&&+sa.value<=+sar.max)sar.value=sa.value;renderSim()});
+sar.addEventListener('input',()=>{sa.value=sar.value;renderSim()});
+stm.addEventListener('input',renderSim);
+$('simForm').addEventListener('submit',e=>e.preventDefault());
+fillProducts();applyLimits();
+const mapObs=new ResizeObserver(draw);mapObs.observe(box);
+const setL=l=>{lang=l;const r=document.documentElement;r.dataset.l=l;r.lang=l;
+  for(const b of document.querySelectorAll('.lg button'))b.setAttribute('aria-pressed',String(b.dataset.v===l));
+  try{localStorage.setItem('nico-lang',l)}catch(e){}
+  document.getElementById('cmsg').textContent='';fillProducts();renderSim();draw()};
+for(const b of document.querySelectorAll('.lg button'))b.addEventListener('click',()=>setL(b.dataset.v));
+const mail='nicoalvarez1475369@gmail.com';
+document.getElementById('copy').addEventListener('click',async()=>{const m=document.getElementById('cmsg');
+  try{await navigator.clipboard.writeText(mail);m.textContent=lang==='es'?'Copiado':'Copied'}
+  catch(e){m.textContent=lang==='es'?'No se pudo copiar; seleccionalo a mano':'Could not copy; select it manually'}});
+let saved=null;try{saved=localStorage.getItem('nico-lang')}catch(e){}
+setL(saved==='en'?'en':'es');
+}
+</script>
+</body>
+</html>
