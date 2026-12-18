@@ -40,7 +40,8 @@ html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none!important}
 <style>
 .hero{background:var(--sea);color:#fff;padding-bottom:0}
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;justify-content:space-between}
-.mark{font:700 18px 'Chakra Petch',sans-serif;text-decoration:none}
+.mark{display:inline-flex;align-items:center;gap:10px;min-height:44px;font:700 18px 'Chakra Petch',sans-serif;text-decoration:none}
+.mark svg{width:34px;height:34px;flex:none}
 .nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px}
 .nav a{text-decoration:none;font-weight:500;padding:8px 0}
 .nav a:hover{text-decoration:underline;text-underline-offset:4px}
@@ -62,7 +63,7 @@ html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none!important}
 <header class="band hero">
   <div class="in">
     <div class="top">
-      <a class="mark" href="#">Nico Alvarez</a>
+      <a class="mark" href="#"><svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="47" rx="26" ry="10" fill="#c98f45"/><ellipse cx="32" cy="42" rx="26" ry="10" fill="#f5d48a"/><rect x="22" y="18" width="20" height="20" fill="#fff"/><polygon points="18,19 32,7 46,19" fill="#ff5a47"/><rect x="29" y="27" width="6" height="11" fill="#153f9f"/></svg>Portfolio</a>
       <nav class="nav" aria-label="Secciones">
         <a href="#proyectos"><span lang="es">Proyectos</span><span lang="en">Projects</span></a>
         <a href="#sobre-mi"><span lang="es">Sobre mí</span><span lang="en">About</span></a>
@@ -363,8 +364,8 @@ html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none!important}
   <div class="in ab">
     <div>
       <h2><span lang="es">Sobre mí</span><span lang="en">About me</span></h2>
-      <p lang="es">Soy Nico, desarrollador de Córdoba, Argentina. Estudié desarrollo de simulaciones y videojuegos, y de ahí me quedó la forma de trabajar: prototipar rápido, probar con usuarios reales y cuidar cómo se ve y se siente lo que hago.</p>
-      <p lang="en">I'm Nico, a developer from Córdoba, Argentina. I studied simulation and game development, and that shaped how I work: prototype fast, test with real users, and care about how things look and feel.</p>
+      <p lang="es">Soy Nicolás, desarrollador de Córdoba, Argentina. Estudié Desarrollo de Simulaciones Virtuales y Videojuegos en el IES21, y de ahí me quedó la forma de trabajar: prototipar rápido, probar con usuarios reales y cuidar cómo se ve y se siente lo que hago.</p>
+      <p lang="en">I'm Nicolás, a developer from Córdoba, Argentina. I studied Virtual Simulation and Video Game Development at IES21, and that shaped how I work: prototype fast, test with real users, and care about how things look and feel.</p>
       <p lang="es">Hoy combino dos frentes. Por un lado, desarrollo web para clientes, con proyectos terminados y publicados. Por otro, videojuegos, que es mi formación. Me estoy especializando en backend con .NET y la nube de Microsoft Azure, y busco sumarme a un equipo de desarrollo, también en remoto.</p>
       <p lang="en">Today I work on two fronts: web development for clients, with finished projects that are live, and games, which is my background. I'm specializing in backend development with .NET and Microsoft Azure, and I'm looking to join a development team, remote included.</p>
     </div>
@@ -389,7 +390,7 @@ html[data-l=es] [lang=en],html[data-l=en] [lang=es]{display:none!important}
   <div class="in">
     <h2><span lang="es">Habilidades</span><span lang="en">Skills</span></h2>
     <div class="sk">
-      <div><h3><span lang="es">Lenguajes</span><span lang="en">Languages</span></h3><ul><li>C# <small><span lang="es">principal</span><span lang="en">main</span></small></li><li>JavaScript</li><li>Python</li><li>Java</li><li>C++</li><li>HTML <span lang="es">y</span><span lang="en">and</span> CSS</li></ul></div>
+      <div><h3><span lang="es">Lenguajes</span><span lang="en">Languages</span></h3><ul><li>C#</li><li>JavaScript</li><li>Python</li><li>Java</li><li>C++</li><li>HTML <span lang="es">y</span><span lang="en">and</span> CSS</li></ul></div>
       <div><h3>Web <span lang="es">y backend</span><span lang="en">and backend</span></h3><ul><li>React <span lang="es">y</span><span lang="en">and</span> Vite</li><li>Node.js <span lang="es">y</span><span lang="en">and</span> Socket.io</li><li>.NET, ASP.NET Core <span lang="es">y</span><span lang="en">and</span> EF Core</li><li>PostgreSQL <span lang="es">y</span><span lang="en">and</span> SQLite</li><li>Ollama <span lang="es">y</span><span lang="en">and</span> pgvector <small><span lang="es">IA</span><span lang="en">AI</span></small></li><li>xUnit <small><span lang="es">tests</span><span lang="en">testing</span></small></li></ul></div>
       <div><h3><span lang="es">Videojuegos</span><span lang="en">Games</span></h3><ul><li>Unity</li><li>Unreal Engine</li><li>libGDX</li><li>Construct</li></ul></div>
       <div><h3><span lang="es">Nube y herramientas</span><span lang="en">Cloud and tools</span></h3><ul><li>Docker</li><li>GitHub Actions</li><li>Cloudflare Workers</li><li>Microsoft Azure <small><span lang="es">en formación</span><span lang="en">learning</span></small></li><li>Git <span lang="es">y</span><span lang="en">and</span> GitHub</li></ul></div>
